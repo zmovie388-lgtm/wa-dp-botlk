@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHALAH WHATSAPP BAN V1.0</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #ff1744;
+  --red2: #b00020;
+  --bg: #080808;
+  --card: rgba(255,255,255,.045);
+  --line: rgba(255,255,255,.09);
+  --text: #ffffff;
+  --muted: #888;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .25;
+  z-index: 0;
+  animation: float 10s infinite alternate ease-in-out;
+}
+
+.b1 {
+  width: 400px;
+  height: 400px;
+  background: #ff0033;
+  top: -150px;
+  left: -120px;
+}
+
+.b2 {
+  width: 350px;
+  height: 350px;
+  background: #8b0000;
+  bottom: -120px;
+  right: -100px;
+}
+
+@keyframes float {
+  to {
+    transform: translate(50px,40px) scale(1.1);
+  }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  padding: 35px 27px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 80px rgba(0,0,0,.65);
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#ff1744,#8b0000);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  box-shadow: 0 0 35px rgba(255,23,68,.35);
+}
+
+.logo svg {
+  width: 39px;
+  height: 39px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+.version {
+  text-align: center;
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-top: 9px;
+}
+
+.sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 18px 0 28px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #bbb;
+  margin-bottom: 10px;
+}
+
+.inp {
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,.5);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 0 14px;
+  transition: .25s;
+}
+
+.inp:focus-within {
+  border-color: var(--red);
+  box-shadow: 0 0 0 4px rgba(255,23,68,.12);
+}
+
+.inp b {
+  color: var(--red);
+  font-size: 19px;
+  margin-right: 8px;
+}
+
+input {
+  width: 100%;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: white;
+  font-size: 16px;
+  padding: 16px 0;
+  font-family: inherit;
+}
+
+.hint {
+  font-size: 11px;
+  color: #666;
+  margin-top: 9px;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#ff1744,#b00020);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .25s;
+  font-family: inherit;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255,23,68,.3);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.code {
+  display: none;
+  margin-top: 25px;
+  text-align: center;
+  padding: 22px;
+  border: 1px dashed var(--red);
+  border-radius: 16px;
+  background: rgba(255,23,68,.06);
+}
+
+.code .c {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: var(--red);
+  font-family: monospace;
+  margin: 12px 0;
+}
+
+.code small {
+  display: block;
+  color: #888;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.copy {
+  width: auto;
+  margin-top: 5px;
+  padding: 10px 25px;
+  font-size: 12px;
+  background: rgba(255,255,255,.09);
+  color: white;
+  border: 1px solid var(--line);
+}
+
+.status {
+  margin-top: 20px;
+  font-size: 12px;
+  text-align: center;
+  min-height: 20px;
+  color: #888;
+}
+
+.status.ok {
+  color: #25d366;
+}
+
+.status.err {
+  color: #ff5252;
+}
+
+.spin {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #ff1744;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: rotate 1s linear infinite;
+  vertical-align: -2px;
+  margin-right: 7px;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.steps {
+  margin-top: 27px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.steps h3 {
+  font-size: 12px;
+  margin-bottom: 12px;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.steps li {
+  margin-left: 18px;
+  margin-bottom: 9px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.steps b {
+  color: #ddd;
+}
+
+footer {
+  text-align: center;
+  font-size: 10px;
+  color: #555;
+  margin-top: 25px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:400px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<main class="card">
+
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+      <path d="M12 2L3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+  </div>
+
+  <h1>CHALAH <span>WHATSAPP</span></h1>
+  <div class="version">BAN TOOL V1.0</div>
+
+  <p class="sub">
+    WhatsApp Pair Code Generator<br>
+    Enter your phone number to generate a pairing code.
+  </p>
+
+  <label for="num">WHATSAPP PHONE NUMBER</label>
+
+  <div class="inp">
+    <b>+</b>
+    <input
+      id="num"
+      inputmode="numeric"
+      placeholder="94771234567"
+      autocomplete="tel"
+    >
+  </div>
+
+  <div class="hint">
+    Enter your country code without + or leading 0.
+  </div>
+
+  <button id="go">GENERATE PAIR CODE</button>
+
+  <div class="code" id="box">
+    <div style="font-size:11px;color:#999;letter-spacing:2px">
+      YOUR PAIRING CODE
+    </div>
+
+    <div class="c" id="code">----</div>
+
+    <button class="copy" id="cp">COPY CODE</button>
+
+    <small>Enter this code in WhatsApp Linked Devices.</small>
+  </div>
+
+  <div class="status" id="st"></div>
+
+  <div class="steps">
+    <h3>HOW TO CONNECT</h3>
+
+    <ol>
+      <li>Open <b>WhatsApp Settings</b>.</li>
+      <li>Select <b>Linked Devices</b>.</li>
+      <li>Tap <b>Link a Device</b>.</li>
+      <li>Select <b>Link with phone number instead</b>.</li>
+      <li>Enter your generated pairing code.</li>
+    </ol>
+  </div>
+
+  <footer>
+    CHALAH WHATSAPP BAN V1.0 · PREMIUM TOOL
+  </footer>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const st = (message, cls = '', loading = false) => {
+  $('st').className = 'status ' + cls;
+  $('st').innerHTML =
+    (loading ? '<span class="spin"></span>' : '') + message;
+};
+
+$('cp').onclick = async () => {
+  const code = $('code').textContent.replace(/-/g,'');
+
+  try {
+    await navigator.clipboard.writeText(code);
+    $('cp').textContent = 'COPIED!';
+    setTimeout(() => $('cp').textContent = 'COPY CODE', 1500);
+  } catch {
+    st('Unable to copy. Please copy manually.', 'err');
+  }
+};
+
+$('num').addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('go').click();
+});
+
+$('go').onclick = async () => {
+
+  const n = $('num').value.replace(/\D/g,'');
+
+  if (n.length < 9 || n.length > 15) {
+    st('Please enter a valid phone number.', 'err');
+    return;
+  }
+
+  $('go').disabled = true;
+  $('box').style.display = 'none';
+
+  st('Generating your pairing code...', '', true);
+
+  let ended = false;
+
+  try {
+
+    const r = await fetch('/api/pair?number=' + encodeURIComponent(n));
+
+    if (!r.ok || !r.body) {
+      throw new Error('Server connection failed.');
+    }
+
+    const rd = r.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+
+      const {value, done} = await rd.read();
+
+      if (done) break;
+
+      buf += dec.decode(value, {stream:true});
+
+      let i;
+
+      while ((i = buf.indexOf('\n')) >= 0) {
+
+        const line = buf.slice(0,i).trim();
+        buf = buf.slice(i+1);
+
+        if (!line) continue;
+
+        const m = JSON.parse(line);
+
+        if (m.type === 'code') {
+          $('code').textContent = m.code;
+          $('box').style.display = 'block';
+          st('Waiting for WhatsApp device linking...', '', true);
+        }
+
+        else if (m.type === 'status') {
+          st(m.message, '', true);
+        }
+
+        else if (m.type === 'done') {
+          ended = true;
+          st('✓ ' + m.message, 'ok');
+          $('box').style.display = 'none';
+        }
+
+        else if (m.type === 'error') {
+          ended = true;
+          st(m.message, 'err');
+        }
+
+      }
+    }
+
+    if (!ended) {
+      st('Connection closed. Please try again.', 'err');
+    }
+
+  } catch(e) {
+    st('Error: ' + e.message, 'err');
+  }
+
+  $('go').disabled = false;
+
+};
+</script>
+
+</body>
+  </html>

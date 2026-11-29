@@ -1,0 +1,19 @@
+{
+  "name": "wa-dp-bot",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "baileys": "6.7.24",
+    "jimp": "^1.6.0",
+    "pino": "^10.4.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  }
+}
